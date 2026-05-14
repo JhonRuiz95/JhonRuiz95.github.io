@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Online de Celulares</title>
+    <link rel="icon" href="https://i.ibb.co/p6Z1N75L/Kong-Zone.png" type="image/png">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e293b;
+            --accent: #22c55e;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--secondary);
+            margin: 0;
+            padding: 0;
+        }
+        img { max-width: 100%; height: auto; display: block; }
+        header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 1.5rem 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .header-img {
+            width: clamp(80px, 18vw, 150px);
+            height: auto;
+            cursor: pointer;
+        }
+        .header-text {
+            flex: 1 1 200px;
+            text-align: center;
+        }
+        .header-text h1 {
+            margin: 0 0 0.25rem 0;
+            font-size: clamp(1.25rem, 4vw, 2rem);
+        }
+        .header-text p {
+            margin: 0;
+            font-size: clamp(0.875rem, 2.2vw, 1rem);
+        }
+        /*de aqui*/
+        .nav-container {
+            display: flex;
+            /* background-color: #22c55e; */
+            justify-content: center;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-menu li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .nav-menu li a:hover {
+            color: #ffeb3b; /* Color amarillo similar a tu box-shadow */
+        }
+        /*hasta aqui*/
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            background-color: rgba(209, 209, 209, 0.253);
+        }
+        .brand-section {
+            margin-bottom: 3rem;
+        }
+        .brand-title {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            color: var(--primary);
+            border-left: 5px solid var(--primary);
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+        }
+        .image-placeholder {
+            aspect-ratio: 4 / 3;
+            background-color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 0.875rem;
+            border-bottom: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            cursor: pointer;
+        }
+        .card-body {
+            padding: 1.25rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .model-name {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin: 0 0 0.5rem 0;
+            color: #0f172a;
+        }
+        .price-tag {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .specs-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+        .specs-list li {
+            padding: 0.25rem 0;
+            display: flex;
+            align-items: center;
+        }
+        .specs-list li::before {
+            content: "✓";
+            color: var(--accent);
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+        .btn-buy {
+            display: block;
+            width: 100%;
+            padding: 0.75rem;
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-top: auto;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+        .btn-buy:hover {
+            background-color: var(--accent);
+        }
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+        .footer-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .footer-inner p { margin: 0; }
+        .wa-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: #0f172a;
+            text-decoration: underline;
+        }
+        .wa-link img { width: 1.2rem; height: auto; }
+        
+        /* Estilo del fondo del modal */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8); /* Fondo negro con opacidad */
+            /* display: flex; */
+            align-items: center;
+            justify-content: center;
+            /* margin-top: 20%; */
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: 8px;
+            box-shadow: 0 0 40px rgba(255, 251, 0, 0.527);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #galeriaImagenes {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        #galeriaImagenes img {
+            max-width: 90vw;
+            max-height: 85vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .cerrar {
+            position: fixed;
+            top: 1rem;
+            right: 1.5rem;
+            color: #f1f1f1;
+            font-size: 2.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+            z-index: 1001;
+        }
+
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 480px) {
+            .productos-grid {
+                grid-template-columns: 1fr;
+            }
+            .container { padding: 1rem 0.75rem; }
+            .nav-menu {
+                overflow-x: auto; /* Permite scroll horizontal en celulares */
+                padding-bottom: 5px;
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <img onclick="verDetalles(this.src)" src="https://i.ibb.co/p6Z1N75L/Kong-Zone.png" alt="Logo Izquierdo" class="header-img">
+            <div class="header-text">
+                <h1>Catálogo KONG ZONE</h1>
+                <p>Los mejores equipos con precios actualizados</p>
+            </div>
+            <img onclick="verDetalles(this.src)" src="https://i.ibb.co/p6Z1N75L/Kong-Zone.png" alt="Logo Derecho" class="header-img">
+        </div>
+        <nav class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="#" onclick="mostrarSeccion('Todas')">Ver Todo</a></li>
+                <li><a href="#" onclick="mostrarSeccion('samsung')">Samsung</a></li>
+                <li><a href="#" onclick="mostrarSeccion('xiaomi')">Xiaomi</a></li>
+                <li><a href="#" onclick="mostrarSeccion('motorola')">Motorola</a></li>
+                <li><a href="#" onclick="mostrarSeccion('oppo')">Oppo</a></li>
+                <li><a href="#" onclick="mostrarSeccion('honor')">Honor</a></li>
+                <li><a href="#" onclick="mostrarSeccion('apple')">IPHONE</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Contenedor de las cards -->
+    <div class="container">
+        <section class="brand-section" id="seccion-samsung">
+            <h2 class="brand-title">SAMSUNG</h2>
+            <div id="contenedor-samsung" class="productos-grid">
+                <!-- Aqui se generan las tarjetas -->
+            </div>
+        </section>
+        <section class="brand-section" id="seccion-xiaomi">
+            <h2 class="brand-title">XIAOMI</h2>
+            <div id="contenedor-xiaomi" class="productos-grid">
+                <!-- Aqui se generan las tarjetas -->
+            </div>
+        </section>
+        <section class="brand-section" id="seccion-motorola">
+            <h2 class="brand-title">MOTOROLA</h2>
+            <div id="contenedor-motorola" class="productos-grid">
+                <!-- Aqui se generan las tarjetas -->
+            </div>
+        </section>
+        <section class="brand-section" id="seccion-oppo">
+            <h2 class="brand-title">OPPO</h2>
+            <div id="contenedor-oppo" class="productos-grid">
+                <!-- Aqui se generan las tarjetas -->
+            </div>
+        </section>
+        <section class="brand-section" id="seccion-honor">
+            <h2 class="brand-title">HONOR</h2>
+            <div id="contenedor-honor" class="productos-grid">
+                <!-- Aqui se generan las tarjetas -->
+            </div>
+        </section>
+        <section class="brand-section" id="seccion-apple">
+            <h2 class="brand-title">IPHONE</h2>
+            <div id="contenedor-apple" class="productos-grid">
+                <!-- Aqui se generan las tarjetas -->
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-inner">
+            <p>&copy; 2026 Catálogo Móvil. Todos los precios incluyen impuestos y ajustes de temporada.</p>
+            <p>Catalogo 04/05/2026. Precios sujetos a cambio sin previo aviso. Para más información, contáctanos a través de WhatsApp:</p>
+            <p>
+                <a class="wa-link" href="https://wa.me/573122527422">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/WhatsApp_icon.png" alt="WhatsApp">
+                    +57 312 2527422
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="modalDetalles" class="modal">
+        <div class="modal-content">
+            <span class="cerrar">&times;</span>
+            <!-- <h2>Galería</h2> -->
+            <div id="galeriaImagenes" class="galeria-grid">
+                <!-- aqui se cargan las imágenes -->
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const modal = document.getElementById("modalDetalles");
+        const span = document.getElementsByClassName("cerrar")[0];
+        const galeria = document.getElementById("galeriaImagenes");
+
+        function verDetalles(src) {
+            galeria.innerHTML = ""; 
+
+            // imagen en grande
+            const imgGrande = document.createElement("img");
+            imgGrande.src = src;
+
+            imgGrande.style.width = "auto";
+            imgGrande.style.maxHeight = "80vh";
+            imgGrande.style.display = "block";
+            imgGrande.style.margin = "auto";
+            imgGrande.style.borderRadius = "8px";
+
+            galeria.appendChild(imgGrande);
+
+            modal.style.display = "flex";
+        }
+
+        span.onclick = function () { modal.style.display = "none"; }
+
+        window.onclick = function (event) {
+            if (event.target == modal) modal.style.display = "none";
+        }
+
+        const productos = [
+
+            {
+                id: 'samsung_a07_4/64',
+                nombre: 'A07 4-64GB',
+                marca: 'samsung',
+                precio: '$410.000',
+                imagen: 'https://crecos2.vtexassets.com/arquivos/ids/195040/SAMA07VIO.jpg?v=639070869618700000',
+                specs: ['RAM: 4GB', 'Almacenamiento: 64GB']
+            },
+            {
+                id: 'samsung_a07_4/128',
+                nombre: 'A07 128GB (1SIM)',
+                marca: 'samsung',
+                precio: '$450.000',
+                imagen: 'https://crecos2.vtexassets.com/arquivos/ids/195040/SAMA07VIO.jpg?v=639070869618700000', 
+                specs: ['RAM: 4GB', 'Almacenamiento: 128GB']
+            },
+            {
+                id: 'samsung_a07_6/128',
+                nombre: 'A07 6-128GB',
+                marca: 'samsung',
+                precio: '$510.000',
+                imagen: 'https://crecos2.vtexassets.com/arquivos/ids/195040/SAMA07VIO.jpg?v=639070869618700000', 
+                specs: ['RAM: 6GB', 'Almacenamiento: 128GB']
+            },
+            {
+                id: 'samsung_a16_4/128',
+                nombre: 'A16 4-128GB',
+                marca: 'samsung',
+                precio: '$520.000',
+                imagen: 'https://media.falabella.com/falabellaCO/140371771_01/w=1500,h=1500,fit=cover', 
+                specs: ['RAM: 4GB', 'Almacenamiento: 128GB']
+            },
+            {
+                id: 'samsung_a17_4/128',
+                nombre: 'A17 4-128GB',
+                marca: 'samsung',
+                precio: '$550.000',
+                imagen: 'https://www.ktronix.com/medias/8806097666554-001-750Wx750H?context=bWFzdGVyfGltYWdlc3wxMDM2OHxpbWFnZS93ZWJwfGFEZzJMMmcxWkM4eE5UTXhOVEU1TkRJME9USTBOaTg0T0RBMk1EazNOalkyTlRVMFh6QXdNVjgzTlRCWGVEYzFNRWd8YjY2NWI1ZWI0MDc1ZmMwNzUyNGMxZjc1ODFiZGQ1Mjc2NTRmZDc2MzY1ZDlkY2Q5ZjQ2YjkwYmE4YTIzNjNkNA', 
+                specs: ['RAM: 4GB', 'Almacenamiento: 128GB']
+            },
+            {
+                id: 'samsung_a26_5g_8/256',
+                nombre: 'A26 8-256GB',
+                marca: 'samsung',
+                precio: '$925.000',
+                imagen: 'https://celularesimportados.com.co/wp-content/uploads/2025/03/5022458-1-694e-1.jpg', 
+                specs: ['RAM: 8GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'samsung_a36_5g_8/256',
+                nombre: 'A36 8-256GB',
+                marca: 'samsung',
+                precio: '$1.120.000',
+                imagen: 'https://exitocol.vtexassets.com/arquivos/ids/33129738/Celular-SAMSUNG-Galaxy-A36-256-GB-8-GB-RAM-Negro-3677869_a.jpg?v=639122913516270000', 
+                specs: ['RAM: 8GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'samsung_a36_5g_8/256',
+                nombre: 'A36 8-256GB COL',
+                marca: 'samsung',
+                precio: '$1.150.000',
+                imagen: 'https://exitocol.vtexassets.com/arquivos/ids/33129738/Celular-SAMSUNG-Galaxy-A36-256-GB-8-GB-RAM-Negro-3677869_a.jpg?v=639122913516270000', 
+                specs: ['RAM: 8GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'samsung_a37_5g_6/128',
+                nombre: 'A37 5G 6-128GB',
+                marca: 'samsung',
+                precio: '$1.300.000',
+                imagen: 'https://phoneshopkenya.co.ke/wp-content/uploads/2026/01/Samsung-Galaxy-A37-5G.webp',
+                specs: ['RAM: 6GB', 'Almacenamiento: 128GB']
+            },
+            {
+                id: 'samsung_a57_5g_4/128',
+                nombre: 'A57 4-128GB',
+                marca: 'samsung',
+                precio: '$1.680.000',
+                imagen: 'https://www.phonelectrics.com/cdn/shop/files/GalaxyA57-4.jpg?v=1775698488', 
+                specs: ['RAM: 4GB', 'Almacenamiento: 128GB']
+            },
+            {
+                id: 'samsung_a57_5g_8/256',
+                nombre: 'A57 8-256GB',
+                marca: 'samsung',
+                precio: '$1.750.000',
+                imagen: 'https://www.phonelectrics.com/cdn/shop/files/GalaxyA57-4.jpg?v=1775698488', 
+                specs: ['RAM: 8GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'samsung_m55_8/256',
+                nombre: 'M55 8-256GB',
+                marca: 'samsung',
+                precio: '$730.000',
+                imagen: 'https://exitocol.vtexassets.com/arquivos/ids/31232241/celular-samsung-galaxy-m55-5g-8gb-ram-256gb-verde-claro.jpg?v=638957430991600000', 
+                specs: ['RAM: 8GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'samsung_s26_8/256',
+                nombre: 'S26 8-256GB',
+                marca: 'samsung',
+                precio: '$3.050.000',
+                imagen: 'https://gsmphone.co/wp-content/uploads/2026/03/samsung_galaxy_s26_blanco.webp', 
+                specs: ['RAM: 8GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'samsung_S26_12/256',
+                nombre: 'S26 12/256GB',
+                marca: 'samsung',
+                precio: '$3.600.000',
+                imagen: 'https://gsmphone.co/wp-content/uploads/2026/03/samsung_galaxy_s26_blanco.webp', 
+                specs: ['RAM: 12GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'samsung_S25_ultra_12/256',
+                nombre: 'S25 ULTRA 12-256GB',
+                marca: 'samsung',
+                precio: '$3.800.000',
+                imagen: 'https://carulla.vteximg.com.br/arquivos/ids/24977531/Celular-SAMSUNG-S25-ULTRA-512-GB-12-GB-RAM-GIS-3656392_a.jpg?v=639122912022070000', 
+                specs: ['RAM: 12GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'samsung_s26_ultra_12/256',
+                nombre: 'S26 ULTRA 12-256GB',
+                marca: 'samsung',
+                precio: '$4.350.000',
+                imagen: 'https://www.phonelectrics.com/cdn/shop/files/GalaxyA57-4.jpg?v=1775698488', 
+                specs: ['RAM: 12GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'samsung_s26_ultra_12/512',
+                nombre: 'S26 ULTRA 12-512GB',
+                marca: 'samsung',
+                precio: '$4.900.000',
+                imagen: 'https://www.phonelectrics.com/cdn/shop/files/GalaxyA57-4.jpg?v=1775698488', 
+                specs: ['RAM: 12GB', 'Almacenamiento: 512GB']
+            },
+            {
+                id: 'xiaomi_a5_6_64',
+                nombre: 'A5 6-64GB',
+                marca: 'Xiaomi',
+                precio: '$395.000',
+                imagen: 'https://media.falabella.com/falabellaCO/147311315_01/w=1500,h=1500,fit=cover',
+                specs: ['RAM: 6GB', 'Almacenamiento: 64GB']
+            },
+            {
+                id: 'xiaomi_a5_8_128',
+                nombre: 'A5 8-128GB',
+                marca: 'Xiaomi',
+                precio: '$450.000',
+                imagen: 'https://media.falabella.com/falabellaCO/153102152_01/w=1500,h=1500,fit=cover',
+                specs: ['RAM: 8GB', 'Almacenamiento: 128GB']
+            },
+            {
+                id: 'xiaomi_a7_3_64',
+                nombre: 'A7 3-64GB',
+                marca: 'Xiaomi',
+                precio: '$415.000',
+                imagen: 'https://media.falabella.com/falabellaCO/153456520_01/w=1500,h=1500,fit=cover',
+                specs: ['RAM: 3GB', 'Almacenamiento: 64GB']
+            },
+            {
+                id: 'xiaomi_a7_pro_4_64',
+                nombre: 'A7 Pro 4-64GB',
+                marca: 'Xiaomi',
+                precio: '$445.000',
+                imagen: 'https://media.falabella.com/falabellaCO/152626872_01/w=1500,h=1500,fit=cover',
+                specs: ['RAM: 4GB', 'Almacenamiento: 64GB']
+            },
+            {
+                id: 'xiaomi_a7_pro_4_128',
+                nombre: 'A7 Pro 4-128GB',
+                marca: 'Xiaomi',
+                precio: '$475.000',
+                imagen: 'https://media.falabella.com/falabellaCO/152627184_01/w=1500,h=1500,fit=cover',
+                specs: ['RAM: 4GB', 'Almacenamiento: 128GB']
+            },
+            {
+                id: 'xiaomi_15c_4_128_1sim',
+                nombre: '15C 4-128GB 1SIM',
+                marca: 'Xiaomi',
+                precio: '$480.000',
+                imagen: 'https://media.falabella.com/falabellaCO/73562532_1/w=1500,h=1500,fit=cover',
+                specs: ['RAM: 4GB', 'Almacenamiento: 128GB', 'SIM: 1']
+            },
+            {
+                id: 'xiaomi_15c_4_128',
+                nombre: '15C 4-128GB',
+                marca: 'Xiaomi',
+                precio: '$490.000',
+                imagen: 'https://media.falabella.com/falabellaCO/147375544_01/w=1500,h=1500,fit=cover',
+                specs: ['RAM: 4GB', 'Almacenamiento: 128GB']
+            },
+            {
+                id: 'xiaomi_15c_4_256',
+                nombre: '15C 4-256GB',
+                marca: 'Xiaomi',
+                precio: '$520.000',
+                imagen: 'https://media.falabella.com/falabellaCO/73562532_1/w=1500,h=1500,fit=cover',
+                specs: ['RAM: 4GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'xiaomi_15c_5g_4_256',
+                nombre: '15C 5G 4-256GB',
+                marca: 'Xiaomi',
+                precio: '$540.000',
+                imagen: 'https://i02.appmifile.com/965_operator_sg/02/09/2025/8efbd0a2da28b946c3f470ab59c4158a.png?f=webp',
+                specs: ['RAM: 4GB', 'Almacenamiento: 256GB', 'Red: 5G']
+            },
+            {
+                id: 'xiaomi_15c_8_256',
+                nombre: '15C 8-256GB',
+                marca: 'Xiaomi',
+                precio: '$560.000',
+                imagen: 'https://media.falabella.com/falabellaCO/73388666_1/w=1500,h=1500,fit=cover',
+                specs: ['RAM: 8GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'xiaomi_15_6_128',
+                nombre: '15 6-128GB',
+                marca: 'Xiaomi',
+                precio: '$590.000',
+                imagen: 'https://i02.appmifile.com/440_operator_sg/22/07/2025/662e7f81b9317e2beae9e2d35e729a69.png?f=webp',
+                specs: ['RAM: 6GB', 'Almacenamiento: 128GB']
+            },
+            {
+                id: 'xiaomi_15_8_256',
+                nombre: '15 8-256GB',
+                marca: 'Xiaomi',
+                precio: '$670.000',
+                imagen: 'https://i02.appmifile.com/440_operator_sg/22/07/2025/662e7f81b9317e2beae9e2d35e729a69.png?f=webp',
+                specs: ['RAM: 8GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'xiaomi_15_5g_8_256_1sim',
+                nombre: '15 5G 8-256GB (1SIM)',
+                marca: 'Xiaomi',
+                precio: '$660.000',
+                imagen: 'https://i02.appmifile.com/607_item_co/13/11/2025/41dac983a961a62e31844d1479c0b644.png?thumb=1&w=600&f=webp&q=85',
+                specs: ['RAM: 8GB', 'Almacenamiento: 256GB', 'Red: 5G']
+            },
+            {
+                id: 'xiaomi_note_14_6_128',
+                nombre: 'Note 14 6-128GB',
+                marca: 'Xiaomi',
+                precio: '$610.000',
+                imagen: 'https://i02.appmifile.com/68_item_co/22/01/2025/ec779062e54043fa5178e93cfe4189dc.png?thumb=1&w=440&f=webp&q=85',
+                specs: ['RAM: 6GB', 'Almacenamiento: 128GB']
+            },
+            {
+                id: 'xiaomi_note_14_8_256',
+                nombre: 'Note 14 8-256GB',
+                marca: 'Xiaomi',
+                precio: '$710.000',
+                imagen: 'https://i02.appmifile.com/572_item_co/22/01/2025/1b4c5b087a2a55842c6976ae92bc5a57.png?thumb=1&w=440&f=webp&q=85',
+                specs: ['RAM: 8GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'xiaomi_note_14_pro_5g_8_256',
+                nombre: 'Note 14 Pro 5G 8-256GB',
+                marca: 'Xiaomi',
+                precio: '$990.000',
+                imagen: 'https://i02.appmifile.com/735_item_co/22/01/2025/4c83b901737fe47e5a3d329d47a80244.png?thumb=1&w=440&f=webp&q=85',
+                specs: ['RAM: 8GB', 'Almacenamiento: 256GB', 'Red: 5G']
+            },
+            {
+                id: 'xiaomi_note_14_pro_plus_5g_8_256',
+                nombre: 'Note 14 Pro+ 5G 8-256GB',
+                marca: 'Xiaomi',
+                precio: '$1.310.000',
+                imagen: 'https://i02.appmifile.com/909_item_co/22/01/2025/81b6df08544e07184d625c0610e66906.png?thumb=1&w=440&f=webp&q=85',
+                specs: ['RAM: 8GB', 'Almacenamiento: 256GB', 'Red: 5G']
+            },
+            {
+                id: 'xiaomi_note_15_6_128',
+                nombre: 'Note 15 6-128GB',
+                marca: 'Xiaomi',
+                precio: '$675.000',
+                imagen: 'https://i02.appmifile.com/808_item_co/14/01/2026/bf2be10541100c87af9134c108ecfff9.png?thumb=1&w=440&f=webp&q=85',
+                specs: ['RAM: 6GB', 'Almacenamiento: 128GB']
+            },
+            {
+                id: 'xiaomi_note_15_8_256',
+                nombre: 'Note 15 8-256GB',
+                marca: 'Xiaomi',
+                precio: '$760.000',
+                imagen: 'https://i02.appmifile.com/391_item_co/14/01/2026/2860cc9929c1ed62cdc1260a273fc654.png?thumb=1&w=440&f=webp&q=85',
+                specs: ['RAM: 8GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'xiaomi_note_15_8_512',
+                nombre: 'Note 15 8-512GB',
+                marca: 'Xiaomi',
+                precio: '$870.000',
+                imagen: 'https://i02.appmifile.com/320_item_co/14/01/2026/7f2c9f8743af55a3fedf1d6b42fdf0aa.png?thumb=1&w=440&f=webp&q=85',
+                specs: ['RAM: 8GB', 'Almacenamiento: 512GB']
+            },
+            {
+                id: 'xiaomi_note_15_pro_8_256',
+                nombre: 'Note 15 Pro 8-256GB',
+                marca: 'Xiaomi',
+                precio: '$930.000',
+                imagen: 'https://i02.appmifile.com/516_item_co/14/01/2026/154b686f95e96f868f9bf2983f485db7.png?thumb=1&w=440&f=webp&q=85',
+                specs: ['RAM: 8GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'xiaomi_note_15_pro_5g_8_256',
+                nombre: 'Note 15 Pro 5G 8-256GB',
+                marca: 'Xiaomi',
+                precio: '$1.160.000',
+                imagen: 'https://i02.appmifile.com/942_item_co/14/01/2026/4383d5d56aca0915f9ec58dfc6ec419d.png?thumb=1&w=440&f=webp&q=85',
+                specs: ['RAM: 8GB', 'Almacenamiento: 256GB', 'Red: 5G']
+            },
+            {
+                id: 'xiaomi_note_15_pro_4g_12_512',
+                nombre: 'Note 15 Pro 4G 12-512GB',
+                marca: 'Xiaomi',
+                precio: '$1.170.000',
+                imagen: 'https://i02.appmifile.com/287_item_co/14/01/2026/9fe96736d312363d51672827abac4862.png?thumb=1&w=440&f=webp&q=85',
+                specs: ['RAM: 12GB', 'Almacenamiento: 512GB']
+            },
+            {
+                id: 'xiaomi_note_15_pro_plus_8_256',
+                nombre: 'Note 15 Pro+ 8-256GB',
+                marca: 'Xiaomi',
+                precio: '$1.610.000',
+                imagen: 'https://i02.appmifile.com/588_item_co/14/01/2026/a04c7c211c1392753bd0c93319dde37f.png?thumb=1&w=440&f=webp&q=85',
+                specs: ['RAM: 8GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'xiaomi_note_15_pro_plus_12_512',
+                nombre: 'Note 15 Pro+ 12-512GB',
+                marca: 'Xiaomi',
+                precio: '$1.780.000',
+                imagen: 'https://i02.appmifile.com/557_item_co/30/12/2025/7336aba290776b6d4e3f6e93b3c1e737.png?thumb=1&w=440&f=webp&q=85',
+                specs: ['RAM: 12GB', 'Almacenamiento: 512GB']
+            },
+            {
+                id: 'moto_e15_2_64',
+                nombre: 'E15 2-64GB',
+                marca: 'Motorola',
+                precio: '$385.000',
+                imagen: 'https://media.falabella.com/falabellaCO/148541214_01/w=1500,h=1500,fit=cover',
+                specs: ['RAM: 2GB', 'Almacenamiento: 64GB']
+            },
+            {
+                id: 'moto_g04s_4_256',
+                nombre: 'G04s 4-256GB',
+                marca: 'Motorola',
+                precio: '$420.000',
+                imagen: 'https://media.falabella.com/falabellaCO/150882720_01/w=1500,h=1500,fit=cover',
+                specs: ['RAM: 4GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'moto_g05_4_256',
+                nombre: 'G05 4-256GB',
+                marca: 'Motorola',
+                precio: '$450.000',
+                imagen: 'https://media.falabella.com/falabellaCO/148033432_01/w=1500,h=1500,fit=cover',
+                specs: ['RAM: 4GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'moto_g06_4_128_dual',
+                nombre: 'G06 4-128GB (Dual SIM)',
+                marca: 'Motorola',
+                precio: '$430.000',
+                imagen: 'https://p1-ofp.static.pub//fes/cms/2025/09/03/j1xr7cpt909wfquu60m7wquwafttnv657759.png',
+                specs: ['RAM: 4GB', 'Almacenamiento: 128GB', 'Dual SIM']
+            },
+            {
+                id: 'moto_g06_4_256',
+                nombre: 'G06 4-256GB',
+                marca: 'Motorola',
+                precio: '$500.000',
+                imagen: 'https://media.falabella.com/falabellaCO/149115428_01/public?wid=200&hei=200&qlt=70&fmt=webp',
+                specs: ['RAM: 4GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'moto_g15_4_512',
+                nombre: 'G15 4-512GB',
+                marca: 'Motorola',
+                precio: '$550.000',
+                imagen: 'https://media.falabella.com/falabellaCO/151341533_01/w=1500,h=1500,fit=cover',
+                specs: ['RAM: 4GB', 'Almacenamiento: 512GB']
+            },
+            {
+                id: 'moto_g17_power_4_256',
+                nombre: 'G17 Power 4-256GB',
+                marca: 'Motorola',
+                precio: '$680.000',
+                imagen: 'https://media.falabella.com/falabellaCO/73553971_1/w=1500,h=1500,fit=cover',
+                specs: ['RAM: 4GB', 'Almacenamiento: 256GB', 'Batería: Power Edition']
+            },
+            {
+                id: 'moto_g17_4_256',
+                nombre: 'G17 4-256GB',
+                marca: 'Motorola',
+                precio: '$770.000',
+                imagen: 'https://p2-ofp.static.pub//fes/cms/2026/03/04/omqt1e4kobb1nyqh5zzztcv4bts8zd255634.png',
+                specs: ['RAM: 4GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'moto_g35_4_256',
+                nombre: 'G35 4-256GB',
+                marca: 'Motorola',
+                precio: '$600.000',
+                imagen: 'https://media.falabella.com/falabellaCO/143822768_01/w=1500,h=1500,fit=cover',
+                specs: ['RAM: 4GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'moto_g85_5g_8_256',
+                nombre: 'G85 5G 8-256GB',
+                marca: 'Motorola',
+                precio: '$930.000',
+                imagen: 'https://media.falabella.com/falabellaCO/152342084_01/w=1500,h=1500,fit=cover',
+                specs: ['RAM: 8GB', 'Almacenamiento: 256GB', 'Red: 5G']
+            },
+            {
+                id: 'moto_edge_50_fusion_5g_8_256',
+                nombre: 'Edge 50 Fusion 5G 8-256GB',
+                marca: 'Motorola',
+                precio: '$860.000',
+                imagen: 'https://media.falabella.com/falabellaCO/139515615_01/public',
+                specs: ['RAM: 8GB', 'Almacenamiento: 256GB', 'Red: 5G']
+            },
+            {
+                id: 'moto_edge_50_fusion_5g_12_512',
+                nombre: 'Edge 50 Fusion 5G 12-512GB',
+                marca: 'Motorola',
+                precio: '$1.030.000',
+                imagen: 'https://panamericana.vtexassets.com/arquivos/ids/551102-1200-auto?v=638599669364300000&width=1200&height=auto&aspect=true',
+                specs: ['RAM: 12GB', 'Almacenamiento: 512GB', 'Red: 5G']
+            },
+            {
+                id: 'moto_edge_60_fusion_8_256',
+                nombre: 'Edge 60 Fusion 8-256GB',
+                marca: 'Motorola',
+                precio: '$1.040.000',
+                imagen: 'https://media.falabella.com/falabellaCO/145857316_01/w=1500,h=1500,fit=cover',
+                specs: ['RAM: 8GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'oppo_a5x_4_128',
+                nombre: 'A5X 4-128GB',
+                marca: 'Oppo',
+                precio: '$525.000',
+                imagen: 'https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/a5-series-en/v1/specs/white-blue.png',
+                specs: ['RAM: 4GB', 'Almacenamiento: 128GB']
+            },
+            {
+                id: 'oppo_a5m_8_256',
+                nombre: 'A5M 8-256GB',
+                marca: 'Oppo',
+                precio: '$830.000',
+                imagen: 'https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/a5-series-en/v2/specs/white-purple.png',
+                specs: ['RAM: 8GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'oppo_a6_pro_5g_8_256',
+                nombre: 'A6 Pro 5G 8-256GB',
+                marca: 'Oppo',
+                precio: '$1.660.000',
+                imagen: 'https://www.oppo.com/content/dam/oppo/common/mkt/v2-2/a6-pro-series/specs/blue-pink.png',
+                specs: ['RAM: 8GB', 'Almacenamiento: 256GB', 'Red: 5G']
+            },
+            {
+                id: 'honor_x5c_4_128',
+                nombre: 'X5C 4-128GB',
+                marca: 'Honor',
+                precio: '$430.000',
+                imagen: 'https://media.falabella.com/falabellaCO/151580567_01/w=1500,h=1500,fit=cover',
+                specs: ['RAM: 4GB', 'Almacenamiento: 128GB']
+            },
+            {
+                id: 'honor_x6c_8_256',
+                nombre: 'X6C 8-256GB',
+                marca: 'Honor',
+                precio: '$590.000',
+                imagen: 'https://media.falabella.com/falabellaCO/150196620_01/w=1500,h=1500,fit=cover',
+                specs: ['RAM: 8GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'honor_x8c_8_512',
+                nombre: 'X8C 8-512GB',
+                marca: 'Honor',
+                precio: '$930.000',
+                imagen: 'https://carulla.vteximg.com.br/arquivos/ids/24976169/Celular-HONOR-X8C-256-GB-8-GB-RAM-Verde-3660729_a.jpg?v=639122905443330000',
+                specs: ['RAM: 8GB', 'Almacenamiento: 512GB']
+            },
+            {
+                id: 'honor_play_9a_4_256',
+                nombre: 'Play 9A 4-256GB',
+                marca: 'Honor',
+                precio: '$420.000',
+                imagen: 'https://media.falabella.com/falabellaCO/149232909_01/w=1500,h=1500,fit=cover',
+                specs: ['RAM: 4GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'honor_magic_8_lite_8_256',
+                nombre: 'Magic 8 Lite 8-256GB',
+                marca: 'Honor',
+                precio: '$1.260.000',
+                imagen: 'https://media.falabella.com/falabellaCO/151438398_01/w=1500,h=1500,fit=cover',
+                specs: ['RAM: 8GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'honor_200_12_256',
+                nombre: '200 12-256GB',
+                marca: 'Honor',
+                precio: '$1.360.000',
+                imagen: 'https://www.honor.com/content/dam/honor/co/product-list/smartphone/honor-200/honor-200-cyan-list.png',
+                specs: ['RAM: 12GB', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'apple_airtag',
+                nombre: 'AirTag',
+                marca: 'Apple',
+                precio: '$155.000',
+                imagen: 'https://www.ktronix.com/medias/190199320260-003-1400Wx1400H?context=bWFzdGVyfGltYWdlc3wxNjk4MnxpbWFnZS93ZWJwfGFHTmpMMmhqWVM4eE5ETXdNVGMyT0RjeE1qSXlNaTh4T1RBeE9Ua3pNakF5TmpCZk1EQXpYekUwTURCWGVERTBNREJJfDFkYzQzNDJjZGU0OGQ1NzQwZGVmYWFiMjEzZGZkZjk5ZGZhNzA1MWJkYTg5OWExZTc2NTY4MGU0MWZiYWI4Yzc',
+                specs: ['Accesorio de rastreo', 'Integración Buscar mi']
+            },
+            {
+                id: 'apple_ipad_a16_128',
+                nombre: 'iPad (A16) 128GB Wi-Fi',
+                marca: 'Apple',
+                precio: '$1.500.000',
+                imagen: 'https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/122240-ipad-a16.png',
+                specs: ['Chip A16 Bionic', 'Almacenamiento: 128GB']
+            },
+            {
+                id: 'apple_ipad_pro_11_m5_256',
+                nombre: 'iPad Pro 11 M5 256GB',
+                marca: 'Apple',
+                precio: '$3.800.000',
+                imagen: 'https://co.tiendasishop.com/cdn/shop/files/IMG-18277559_m_jpeg_1.jpg?v=1760537327&width=1000',
+                specs: ['Chip M5', 'Pantalla 11"', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'apple_ipad_air_11_m4_128',
+                nombre: 'iPad Air 11 M4 128GB',
+                marca: 'Apple',
+                precio: '$2.510.000',
+                imagen: 'https://mac-center.com/cdn/shop/files/IMG-19242944_m_jpeg_1_ddaf72f0-f720-40a4-a662-522664363349.jpg?v=1772473922&width=823',
+                specs: ['Chip M4', 'Pantalla 11"', 'Almacenamiento: 128GB']
+            },
+            {
+                id: 'apple_ipad_air_11_m4_256',
+                nombre: 'iPad Air 11 M4 256GB',
+                marca: 'Apple',
+                precio: '$2.910.000',
+                imagen: 'https://co.tiendasishop.com/cdn/shop/files/IMG-19242914_m_jpeg_1_84f70a45-2d7a-4082-84da-addb3960559f.jpg?v=1772473758&width=823',
+                specs: ['Chip M4', 'Pantalla 11"', 'Almacenamiento: 256GB']
+            },
+            {
+                id: 'apple_macbook_neo_8_256',
+                nombre: 'MacBook Neo 8-256GB',
+                marca: 'Apple',
+                precio: '$2.860.000',
+                imagen: 'https://pbs.twimg.com/media/HCk6dSwW8AECyKr.jpg',
+                specs: ['RAM: 8GB', 'SSD: 256GB']
+            },
+            {
+                id: 'apple_macbook_neo_8_512',
+                nombre: 'MacBook Neo 8-512GB',
+                marca: 'Apple',
+                precio: '$3.400.000',
+                imagen: 'https://www.clarin.com/img/2026/03/15/r5aO_jpB9_1256x620__1.jpg',
+                specs: ['RAM: 8GB', 'SSD: 512GB']
+            },
+            {
+                id: 'apple_macbook_air_16_512_m5_13',
+                nombre: 'MacBook Air 13" M5 16-512GB',
+                marca: 'Apple',
+                precio: '$4.800.000',
+                imagen: 'https://www.apple.com/v/macbook-air/y/images/meta/macbook_air_mx__ez5y0k5yy7au_og.png',
+                specs: ['Chip M5', 'RAM: 16GB', 'SSD: 512GB']
+            },
+            {
+                id: 'apple_macbook_air_16_512_m5_15',
+                nombre: 'MacBook Air 15" M5 16-512GB',
+                marca: 'Apple',
+                precio: '$5.900.000',
+                imagen: 'https://www.notebookcheck.org/fileadmin/_processed_/webp/Notebooks/Apple/MacBook_Air_15_M4/mba_15_m4_case_05-JPG-q82-w2560-h.webp',
+                specs: ['Chip M5', 'RAM: 16GB', 'SSD: 512GB']
+            },
+            {
+                id: 'apple_watch_s10_46',
+                nombre: 'Apple Watch Serie 10 46mm',
+                marca: 'Apple',
+                precio: '$1.570.000',
+                imagen: 'https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/121202-apple-watch-series-10.png',
+                specs: ['Tamaño: 46mm', 'Serie 10']
+            },
+            {
+                id: 'apple_watch_s11_46',
+                nombre: 'Apple Watch Serie 11 46mm',
+                marca: 'Apple',
+                precio: '$1.690.000',
+                imagen: 'https://co.tiendasishop.com/cdn/shop/files/IMG-18078625_m_jpeg_1_dd7f9ed9-9554-49c1-886d-c0766f32224d.jpg?v=1757469490&width=493',
+                specs: ['Tamaño: 46mm', 'Serie 11']
+            },
+            {
+                id: 'apple_iphone_13_pro_128_cpo',
+                nombre: 'iPhone 13 Pro 128GB CPO',
+                marca: 'Apple',
+                precio: '$2.460.000',
+                imagen: 'https://refurbi.com.co/cdn/shop/files/Apple-iPhone13-Pro-color-lineup.jpg?v=1726606289',
+                specs: ['128GB', 'Certificado CPO']
+            },
+            {
+                id: 'apple_iphone_15_128_fisica',
+                nombre: 'iPhone 15 128GB SIM Física',
+                marca: 'Apple',
+                precio: '$2.600.000',
+                imagen: 'https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/iphone_15_hero.png',
+                specs: ['128GB', 'SIM Física']
+            },
+            {
+                id: 'apple_iphone_16_pro_128_esim',
+                nombre: 'iPhone 16 Pro 128GB E-SIM',
+                marca: 'Apple',
+                precio: '$3.900.000',
+                imagen: 'https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/121031-iphone-16-pro.png',
+                specs: ['128GB', 'E-SIM']
+            },
+            {
+                id: 'apple_iphone_17_pro_max_256_esim',
+                nombre: 'iPhone 17 Pro Max 256GB E-SIM',
+                marca: 'Apple',
+                precio: '$5.700.000',
+                imagen: 'https://cdsassets.apple.com/live/7WUAS350/images/tech-specs/iphone-17-pro-17-pro-max-hero.png',
+                specs: ['256GB', 'E-SIM']
+            },
+            {
+                id: 'apple_iphone_17_pro_max_512_fisica',
+                nombre: 'iPhone 17 Pro Max 512GB SIM-Física',
+                marca: 'Apple',
+                precio: '$6.600.000',
+                imagen: 'https://co.tiendasishop.com/cdn/shop/files/IMG-18067860_m_jpeg_1_8c42397a-1e4a-4467-980a-1bed1dcb0438.jpg?v=1757601638&width=823',
+                specs: ['512GB', 'SIM Física']
+            }
+        ];
+
+        
+
+        function cargarProductos(marca, idContenedor) {
+            const contenedor = document.getElementById(idContenedor);
+
+            if (!contenedor) return;/*{
+                console.error(`Contenedor con id "${idContenedor}" no encontrado.`);
+                return;
+            }*/
+            // 1. Limpiamos el contenedor antes de cargar nuevos productos
+            contenedor.innerHTML = ""; 
+
+            // 2. Filtramos los productos por marca
+            // Si la marca es 'Todas', mostramos todo; si no, filtramos por la propiedad 'marca'
+            const filtrados = productos.filter(p => p.marca.toLowerCase() === marca.toLowerCase());
+
+            // 3. Renderizamos solo los filtrados
+            filtrados.forEach(producto => {
+                const specsHtml = producto.specs.map(spec => `<li>${spec}</li>`).join('');
+
+                const cardHtml = `
+                    <div class="card">
+                        <div class="image-placeholder">
+                            <img onclick="verDetalles('${producto.imagen}')"
+                                src="${producto.imagen}"
+                                alt="${producto.nombre}"
+                                style="width: auto; height: 100%; cursor: pointer;">
+                        </div>
+                        <div class="card-body">
+                            <h3 class="model-name">${producto.nombre}</h3>
+                            <span class="price-tag">${producto.precio}</span>
+                            <ul class="specs-list">
+                                ${specsHtml}
+                            </ul>
+                            <a href="https://wa.me/573122527422?text=Hola, me interesa el ${producto.nombre}"
+                            class="btn-buy">COMPRAR</a>
+                        </div>
+                    </div>
+                `;
+                contenedor.innerHTML += cardHtml;
+            });
+        }
+
+        function mostrarSeccion(marcaSeleccionada) {
+            // 1. Obtenemos todas las secciones de marca que creamos antes
+            const secciones = document.querySelectorAll('.brand-section');
+            //const contenedor = document.getElementById(idContenedor);
+
+            //contenedor.innerHTML = ""; // Limpiamos el contenedor antes de cargar nuevos productos
+            
+            secciones.forEach(seccion => {
+                // Obtenemos el ID del contenedor de productos dentro de esta sección
+                const contenedor = seccion.querySelector('.productos-grid');
+                const idContenedor = contenedor ? contenedor.id : null;
+                
+                // Si seleccionamos "Todas", mostramos todas las secciones
+                if (marcaSeleccionada === 'Todas') {
+                    seccion.style.display = 'block';
+                    if (idContenedor) {
+                        // Extraemos la marca del ID (ej: de 'contenedor-samsung' sacamos 'samsung')
+                        const marcaParaCargar = idContenedor.split('-')[1];
+                        cargarProductos(marcaParaCargar, idContenedor);
+                    }
+                    // Opcional: recargar los productos si es necesario
+                } 
+                // Si no, solo mostramos la sección que coincida con la marca
+                else {
+                    // Verificamos si el ID del contenedor coincide con la marca buscada
+                    if (idContenedor && idContenedor.toLowerCase().includes(marcaSeleccionada.toLowerCase())) {
+                        seccion.style.display = 'block';
+                        cargarProductos(marcaSeleccionada, idContenedor);
+                    } else {
+                        // ESTO es lo que te faltaba: ocultar explícitamente las que no coinciden
+                        seccion.style.display = 'none';
+                    }
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            mostrarSeccion('Todas'); // Carga todos los productos al inicio
+        });
+
+    </script>
+</body>
+</html>
